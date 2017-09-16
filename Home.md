@@ -1,0 +1,69 @@
+Welcome to the 6LoWPAN-based-Wireless-Sensor-Network wiki!
+
+# Guide
+
+## Install raspbian
+sudo dd bs=4M if=2017-07-05-raspbian-jessie.img of=/dev/sd conv=fsync
+
+### Use the kernel
+cd linux-rpi
+sudo cp arch/arm/boot/dts/*.dtb /media/dennis/boot/
+sudo cp arch/arm/boot/dts/overlays/*.dtb* /media/dennis/boot/overlays
+sudo scripts/mkknlimg arch/arm/boot/zImage /media/dennis/boot/kernel7.img
+*注意是kernel7.img
+
+### Copy the modules
+sudo cp -r .mods/lib/* /media/dennis/62ca0b6d-6291-4c40-b1fd-11bc291e4a38/lib
+
+cd ../firmware
+sudo rm -rf /media/dennis/62ca0b6d-6291-4c40-b1fd-11bc291e4a38/opt/vc
+sudo cp -r hardfp/opt/* /media/dennis/62ca0b6d-6291-4c40-b1fd-11bc291e4a38/opt
+
+config.txt
+dtoverlay=at86rf233
+
+WPAN tools
+sudo apt-get install -y libnl-3-dev libnl-genl-3-dev wireshark dh-autoreconf
+
+git clone https://github.com/linux-wpan/wpan-tools
+cd wpan-tools
+
+./autogen.sh
+./configure CFLAGS='-g -O0' --prefix=/usr --sysconfdir=/etc --libdir=/usr/lib
+make
+
+sudo make install
+
+## drive DHT11 module
+
+git clone https://github.com/adafruit/Adafruit_Python_DHT.git
+
+sudo apt-get install -y build-essential python-dev python-openssl
+cd Adafruit_Python_DHT
+sudo python setup.py install
+
+cd examples     //前往範例資料夾
+sudo ./AdafruitDHT.py 11 4    //執行測試程式
+
+## 建立lowpan
+
+touch lowpan_.sh
+sudo chmod +x lowpan_.sh
+nano lowpan_.sh
+
+#!/bin/bash
+sudo ip link add link wpan0 name lowpan0 type lowpan
+sudo iwpan dev wpan0 set pan_id 0xbeef
+sudo iwpan dev wpan0 set short_addr 0x000
+sudo ip link set wpan0 up
+sudo ip link set lowpan0 up
+sudo ip address add fdfb:b737:a075:2::/64 dev lowpan0
+sudo ip -6 route add default via fdfb:b737:a075:2:: dev lowpan0
+
+## 開機時啟動
+
+sudo nano ~/.config/lxsession/LXDE-pi/autostart
+@/home/pi/lowpan_5.sh
+
+## 開機時自動執行python 
+@/usr/bin/python /home/pi/udp_broker.py
