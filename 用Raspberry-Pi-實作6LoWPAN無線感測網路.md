@@ -122,11 +122,17 @@ Networking support
 `nano lowpan.sh`
 
 #!/bin/bash
+
 sudo ip link add link wpan0 name lowpan0 type lowpan
+
 sudo iwpan dev wpan0 set pan_id 0x<id>
+
 sudo iwpan dev wpan0 set short_addr 0x<addr>
+
 sudo ip link set wpan0 up
+
 sudo ip link set lowpan0 up
+
 sudo ip address add fdfb:b737:a075:2::1/64 dev lowpan0
 
 `sudo nano ~/.config/lxsession/LXDE-pi/autostart`
