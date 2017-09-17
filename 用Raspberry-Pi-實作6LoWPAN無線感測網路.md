@@ -20,7 +20,18 @@ Welcome to the 6LoWPAN-based-Wireless-Sensor-Network wiki!
 
 [INSTALLING OPERATING SYSTEM IMAGES ON LINUX](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)
 
-sudo dd bs=4M if=<image路徑> of=/dev/sd<device name> conv=fsync
+`sudo dd bs=4M if=<image路徑> of=/dev/<裝置名稱> conv=fsync`
+
+* 安裝完後將SD卡插入Raspberry Pi並開機
+
+`sudo raspi-config`啟用SSH和SPI選項
+
+* 更新Raspbian
+
+`sudo apt-get update`
+
+`sudo apt-get upgrade`
+
 
 
 ## Use the kernel
