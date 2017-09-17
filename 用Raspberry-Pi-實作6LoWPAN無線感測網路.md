@@ -1,19 +1,36 @@
 Welcome to the 6LoWPAN-based-Wireless-Sensor-Network wiki!
 
-# Guide
-1. 
-## 創一個可以支援6LoWPAN的Raspbian image
-### Install raspbian
-sudo dd bs=4M if=2017-07-05-raspbian-jessie.img of=/dev/sd conv=fsync
+# 創一個可以支援6LoWPAN的Raspbian image
 
-### Use the kernel
+#### Guide
+
+[How to install 6LoWPAN Linux Kernel on Raspberry Pi](https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi#getting-and-installing-raspbian)
+
+[Create a generic Raspbian image with 6LoWPAN support](https://github.com/RIOT-Makers/wpan-raspbian/wiki/Create-a-generic-Raspbian-image-with-6LoWPAN-support)
+
+#### 硬體與環境需求
+1. Raspberry Pi 3
+2. [openlabs Raspberry Pi 802.15.4 radio](http://openlabs.co/OSHW/Raspberry-Pi-802.15.4-radio)
+3. Linux OS (Debian)
+
+## 1. 安裝raspbian image
+* 到Raspberry Pi官網下載最新的[image](https://www.raspberrypi.org/downloads/raspbian/)並安裝
+
+#### Guide
+
+[INSTALLING OPERATING SYSTEM IMAGES ON LINUX](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)
+
+sudo dd bs=4M if=<image路徑> of=/dev/sd<device name> conv=fsync
+
+
+## Use the kernel
 cd linux-rpi
 sudo cp arch/arm/boot/dts/*.dtb /media/dennis/boot/
 sudo cp arch/arm/boot/dts/overlays/*.dtb* /media/dennis/boot/overlays
 sudo scripts/mkknlimg arch/arm/boot/zImage /media/dennis/boot/kernel7.img
 *注意是kernel7.img
 
-### Copy the modules
+## Copy the modules
 sudo cp -r .mods/lib/* /media/dennis/62ca0b6d-6291-4c40-b1fd-11bc291e4a38/lib
 
 cd ../firmware
