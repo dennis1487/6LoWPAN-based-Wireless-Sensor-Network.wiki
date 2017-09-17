@@ -24,7 +24,7 @@ Welcome to the 6LoWPAN-based-Wireless-Sensor-Network wiki!
 
 * 安裝完後將SD卡插入Raspberry Pi並開機
 
-`sudo raspi-config`啟用SSH和SPI選項
+`sudo raspi-config`啟用SSH和SPI功能
 
 * 更新Raspbian
 
@@ -32,9 +32,16 @@ Welcome to the 6LoWPAN-based-Wireless-Sensor-Network wiki!
 
 `sudo apt-get upgrade`
 
+## 2. Device Tree Overlay
+Device tree是用來描述Linux系統硬體的樹狀資料結構，可以讓作業系統知道有哪些周邊裝置，openlabs Raspberry Pi 802.15.4 radio使用的晶片是AT86RF233，Raspbian已有AT86RF233的overlay(`/boot/overlays/at86rf233-overlay.dtb`)
 
+* 啟用openlabs Raspberry Pi 802.15.4 radio
 
-## Use the kernel
+在`/boot/config.txt`最底下輸入`dtoverlay=at86rf233`
+
+## 3. New kernel
+為了使Raspbian支援6LoWPAN，我們必須重新編譯核心，並加入我們需要的功能。
+
 cd linux-rpi
 sudo cp arch/arm/boot/dts/*.dtb /media/dennis/boot/
 sudo cp arch/arm/boot/dts/overlays/*.dtb* /media/dennis/boot/overlays
@@ -48,8 +55,6 @@ cd ../firmware
 sudo rm -rf /media/dennis/62ca0b6d-6291-4c40-b1fd-11bc291e4a38/opt/vc
 sudo cp -r hardfp/opt/* /media/dennis/62ca0b6d-6291-4c40-b1fd-11bc291e4a38/opt
 
-config.txt
-dtoverlay=at86rf233
 
 WPAN tools
 sudo apt-get install -y libnl-3-dev libnl-genl-3-dev wireshark dh-autoreconf
