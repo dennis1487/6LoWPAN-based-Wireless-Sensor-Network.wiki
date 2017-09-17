@@ -1,8 +1,9 @@
 Welcome to the 6LoWPAN-based-Wireless-Sensor-Network wiki!
 
 # Guide
-
-## Install raspbian
+1. 
+## 創一個可以支援6LoWPAN的Raspbian image
+### Install raspbian
 sudo dd bs=4M if=2017-07-05-raspbian-jessie.img of=/dev/sd conv=fsync
 
 ### Use the kernel
