@@ -1,6 +1,6 @@
 Welcome to the 6LoWPAN-based-Wireless-Sensor-Network wiki!
 
-# 創一個可以支援6LoWPAN的Raspbian image
+# 創建支援6LoWPAN的Raspbian image
 
 #### Guide
 
@@ -72,21 +72,24 @@ Networking support
 
 `CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm INSTALL_MOD_PATH=.mods make modules_install`
 
+* 將modules複製到SDCard(Raspbian)
+`cd linux-rpi`
 
-cd linux-rpi
+`sudo cp arch/arm/boot/dts/*.dtb /media/<username>/boot/`
 
-sudo cp arch/arm/boot/dts/*.dtb /media/dennis/boot/
-sudo cp arch/arm/boot/dts/overlays/*.dtb* /media/dennis/boot/overlays
-sudo scripts/mkknlimg arch/arm/boot/zImage /media/dennis/boot/kernel7.img
-*注意是kernel7.img
+`sudo cp arch/arm/boot/dts/overlays/*.dtb* /media/<username>/boot/overlays`
 
-## Copy the modules
-sudo cp -r .mods/lib/* /media/dennis/62ca0b6d-6291-4c40-b1fd-11bc291e4a38/lib
+`sudo scripts/mkknlimg arch/arm/boot/zImage /media/<username>/boot/kernel7.img`
 
-cd ../firmware
-sudo rm -rf /media/dennis/62ca0b6d-6291-4c40-b1fd-11bc291e4a38/opt/vc
-sudo cp -r hardfp/opt/* /media/dennis/62ca0b6d-6291-4c40-b1fd-11bc291e4a38/opt
+`sudo cp -r .mods/lib/* /media/<username>/<SDCardpatitionname>`
 
+* 複製firmware
+
+`cd ../firmware`
+
+`sudo rm -rf /media/<username>/<SDCardpatitionname>/opt/vc`
+
+`sudo cp -r hardfp/opt/* /media/<username>/<SDCardpatitionname>/opt`
 
 WPAN tools
 sudo apt-get install -y libnl-3-dev libnl-genl-3-dev wireshark dh-autoreconf
