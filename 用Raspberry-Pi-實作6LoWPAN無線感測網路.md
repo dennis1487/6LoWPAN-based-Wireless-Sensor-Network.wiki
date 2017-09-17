@@ -39,10 +39,42 @@ Device tree是用來描述Linux系統硬體的樹狀資料結構，可以讓作�
 
 在`/boot/config.txt`最底下輸入`dtoverlay=at86rf233`
 
-## 3. New kernel
-為了使Raspbian支援6LoWPAN，我們必須重新編譯核心，並加入我們需要的功能。
+## 3. New Kernel
+為了使Raspbian支援6LoWPAN，我們必須重新編譯核心，加入我們需要的功能。
+
+* 在Linux電腦上用GCC做cross-compile
+`sudo apt-get install build-essential`
+
+* 到Raspberry Pi官方[github](https://github.com/raspberrypi/linux)下載最新kernel
+
+`git clone https://github.com/raspberrypi/linux.git`
+
+同時下載最新的firmware
+
+`git clone https://github.com/raspberrypi/firmware.git`
+
+* Configure the Kernel
+
+`make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcm2709_defconfig`
+
+`make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- menuconfig`
+
+啟用
+Networking support
+
+--> Networking options
+
+--> IEEE Std 802.15.4 Low-Rate Wireless Personal Area Networks support
+
+* Build Kernel and Modules
+
+`CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm make zImage modules dtbs -j4`
+
+`CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm INSTALL_MOD_PATH=.mods make modules_install`
+
 
 cd linux-rpi
+
 sudo cp arch/arm/boot/dts/*.dtb /media/dennis/boot/
 sudo cp arch/arm/boot/dts/overlays/*.dtb* /media/dennis/boot/overlays
 sudo scripts/mkknlimg arch/arm/boot/zImage /media/dennis/boot/kernel7.img
