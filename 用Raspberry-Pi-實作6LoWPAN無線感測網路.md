@@ -4,13 +4,13 @@ Welcome to the 6LoWPAN-based-Wireless-Sensor-Network wiki!
 
 利用IEEE 802.15.4的RF Transceiver以及Linux軟體架構實作lowpan adaptation來實現6LoWPAN協定，不過Linux目前只支援部分IEEE 802.15.4功能，coordinator相關功能如還無法實現([BUD17-120 - Linux-wpan- IEEE 802.15.4 and 6LoWPAN in the Linux Kernel](http://connect.linaro.org.s3.amazonaws.com/bud17/Presentations/BUD17-120%20-%20Linux-wpan-%20IEEE%20802.15.4%20and%206LoWPAN%20in%20the%20Linux%20Kernel.pdf))。
 
-#### Guide
+## Guide
 
 [How to install 6LoWPAN Linux Kernel on Raspberry Pi](https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi#getting-and-installing-raspbian)
 
 [Create a generic Raspbian image with 6LoWPAN support](https://github.com/RIOT-Makers/wpan-raspbian/wiki/Create-a-generic-Raspbian-image-with-6LoWPAN-support)
 
-#### 硬體與環境需求
+## 硬體與環境需求
 1. Raspberry Pi 3
 2. [openlabs Raspberry Pi 802.15.4 radio](http://openlabs.co/OSHW/Raspberry-Pi-802.15.4-radio)
 3. Linux OS (Debian)
