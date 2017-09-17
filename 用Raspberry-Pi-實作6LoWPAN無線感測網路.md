@@ -2,6 +2,8 @@ Welcome to the 6LoWPAN-based-Wireless-Sensor-Network wiki!
 
 # 創建支援6LoWPAN的Raspbian image
 
+利用IEEE 802.15.4的RF Transceiver以及Linux軟體架構實作lowpan adaptation來實現6LoWPAN協定，不過Linux目前只支援部分IEEE 802.15.4功能，coordinator相關功能如還無法實現([BUD17-120 - Linux-wpan- IEEE 802.15.4 and 6LoWPAN in the Linux Kernel](http://connect.linaro.org.s3.amazonaws.com/bud17/Presentations/BUD17-120%20-%20Linux-wpan-%20IEEE%20802.15.4%20and%206LoWPAN%20in%20the%20Linux%20Kernel.pdf))。
+
 #### Guide
 
 [How to install 6LoWPAN Linux Kernel on Raspberry Pi](https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi#getting-and-installing-raspbian)
@@ -73,6 +75,7 @@ Networking support
 `CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm INSTALL_MOD_PATH=.mods make modules_install`
 
 * 將modules複製到SDCard(Raspbian)
+
 `cd linux-rpi`
 
 `sudo cp arch/arm/boot/dts/*.dtb /media/<username>/boot/`
@@ -91,48 +94,41 @@ Networking support
 
 `sudo cp -r hardfp/opt/* /media/<username>/<SDCardpatitionname>/opt`
 
-WPAN tools
-sudo apt-get install -y libnl-3-dev libnl-genl-3-dev wireshark dh-autoreconf
+## WPAN tools
+使用[WPAN tools](http://wpan.cakelab.org/#_how_to_8217_s)操作openlabs Raspberry Pi 802.15.4 radio
 
-git clone https://github.com/linux-wpan/wpan-tools
-cd wpan-tools
+* 安裝WPAN tools
 
-./autogen.sh
-./configure CFLAGS='-g -O0' --prefix=/usr --sysconfdir=/etc --libdir=/usr/lib
-make
+`sudo apt-get install dh-autoreconf`
 
-sudo make install
+`git clone https://github.com/linux-wpan/wpan-tools`
 
-## drive DHT11 module
+`cd wpan-tools`
 
-git clone https://github.com/adafruit/Adafruit_Python_DHT.git
+`./autogen.sh`
 
-sudo apt-get install -y build-essential python-dev python-openssl
-cd Adafruit_Python_DHT
-sudo python setup.py install
+`./configure CFLAGS='-g -O0' --prefix=/usr --sysconfdir=/etc --libdir=/usr/lib`
 
-cd examples     //前往範例資料夾
-sudo ./AdafruitDHT.py 11 4    //執行測試程式
+`make`
 
-## 建立lowpan
+`sudo make install`
 
-touch lowpan_.sh
-sudo chmod +x lowpan_.sh
-nano lowpan_.sh
+## 開機自動建立lowpan
+
+`touch lowpan_.sh`
+
+`sudo chmod +x lowpan_.sh`
+
+`nano lowpan.sh`
 
 #!/bin/bash
 sudo ip link add link wpan0 name lowpan0 type lowpan
-sudo iwpan dev wpan0 set pan_id 0xbeef
-sudo iwpan dev wpan0 set short_addr 0x000
+sudo iwpan dev wpan0 set pan_id 0x<id>
+sudo iwpan dev wpan0 set short_addr 0x<addr>
 sudo ip link set wpan0 up
 sudo ip link set lowpan0 up
-sudo ip address add fdfb:b737:a075:2::/64 dev lowpan0
-sudo ip -6 route add default via fdfb:b737:a075:2:: dev lowpan0
+sudo ip address add fdfb:b737:a075:2::1/64 dev lowpan0
 
-## 開機時啟動
+`sudo nano ~/.config/lxsession/LXDE-pi/autostart`
 
-sudo nano ~/.config/lxsession/LXDE-pi/autostart
-@/home/pi/lowpan_5.sh
-
-## 開機時自動執行python 
-@/usr/bin/python /home/pi/udp_broker.py
+在最底下輸入`@/home/pi/lowpan.sh`
