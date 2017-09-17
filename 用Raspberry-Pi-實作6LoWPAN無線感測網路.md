@@ -94,7 +94,7 @@ Networking support
 
 `sudo cp -r hardfp/opt/* /media/<username>/<SDCardpatitionname>/opt`
 
-## WPAN tools
+## 5.WPAN tools
 使用[WPAN tools](http://wpan.cakelab.org/#_how_to_8217_s)操作openlabs Raspberry Pi 802.15.4 radio
 
 * 安裝WPAN tools
@@ -113,7 +113,7 @@ Networking support
 
 `sudo make install`
 
-## 開機自動建立lowpan
+## 6.開機自動建立lowpan
 
 `touch lowpan_.sh`
 
