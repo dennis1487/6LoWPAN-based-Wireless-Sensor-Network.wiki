@@ -2,15 +2,17 @@
 
 ## sensor node
 
+IPv6 address:fdfb:b737:a075:2::1
+
 * 安裝MQTT client - [Eclipse Paho MQTT](https://pypi.python.org/pypi/paho-mqtt/1.3.0)
 
 `sudo pip install paho-mqtt`
 
-IPv6 address:fdfb:b737:a075:2::1
-
 [source code](https://github.com/dennis1487/6LoWPAN-based-Wireless-Sensor-Network/blob/master/sensor_node.py)
 
 ## broker
+
+IPv6 address:fdfb:b737:a075:2::8
 
 * 安裝MQTT server - 
 
@@ -21,6 +23,8 @@ IPv6 address:fdfb:b737:a075:2::1
 [source code](https://github.com/dennis1487/6LoWPAN-based-Wireless-Sensor-Network/blob/master/broker.py)
 
 ## border router
+
+IPv6 address:fdfb:b737:a075:2::9
 
 * 安裝 MQTT client & server
 
