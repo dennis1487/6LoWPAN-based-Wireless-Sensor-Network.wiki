@@ -114,9 +114,9 @@ Networking support
 
 ## 6. 開機自動建立lowpan
 
-`touch lowpan_.sh`
+`touch lowpan.sh`
 
-`sudo chmod +x lowpan_.sh`
+`sudo chmod +x lowpan.sh`
 
 `nano lowpan.sh`
 
