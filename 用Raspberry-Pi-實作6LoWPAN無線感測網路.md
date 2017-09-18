@@ -124,9 +124,9 @@ Networking support
 
 sudo ip link add link wpan0 name lowpan0 type lowpan
 
-sudo iwpan dev wpan0 set pan_id 0x<id>
+sudo iwpan dev wpan0 set pan_id 0xbeef
 
-sudo iwpan dev wpan0 set short_addr 0x<addr>
+sudo iwpan dev wpan0 set short_addr 0x0001
 
 sudo ip link set wpan0 up
 
