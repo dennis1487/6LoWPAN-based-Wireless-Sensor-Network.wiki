@@ -42,7 +42,7 @@ Device tree是用來描述Linux系統硬體的樹狀資料結構，可以讓作�
 ## 3. New Kernel
 為了使Raspbian支援6LoWPAN，我們必須重新編譯核心，加入我們需要的功能。
 
-* 在Linux電腦上用GCC做cross-compile
+* 在Linux電腦上用GCC做cross-compiler
 
 `sudo apt-get install build-essential`
 
