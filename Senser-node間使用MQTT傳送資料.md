@@ -14,7 +14,7 @@ IPv6 address : fdfb:b737:a075:2::1
 
 IPv6 address : fdfb:b737:a075:2::8
 
-* 安裝MQTT server - 
+* 安裝MQTT server - [Eclipse Mosquitto](https://mosquitto.org/)
 
 `sudo apt-get install mosquitto`
 
